@@ -1,0 +1,464 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="orix_dog">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-3.53434898476834E-05 0.00768766575415091 -0.009210666075982" rpy="0 0 0" />
+      <mass value="7.50787749444963" />
+      <inertia ixx="0.052694" ixy="0.000021" ixz="0.000014" iyy="0.089762" iyz="-0.002754" izz="0.082976" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.065138363032664" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://orix_dog/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.005138363032664" rpy="0 0 0" />
+      <geometry>
+        <box size="0.297 0.192 0.126" />
+      </geometry>
+    </collision>
+  </link>
+
+  
+  <link name="FL_hip">
+    <inertial>
+      <origin xyz="0.049604 0.002125 0.000069" rpy="0 0 0" />
+      <mass value="0.635130" />
+      <inertia ixx="0.000346" ixy="-0.000068" ixz="-0.000002" iyy="0.002104" iyz="0" izz="0.001927" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://orix_dog/meshes/FL_hip.STL" />
+      </geometry>
+      <material name=""><color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0.05 0.030 0" rpy="0 1.5707963267948966 1.5707963267948966" />
+      <geometry><cylinder radius="0.042" length="0.109" /></geometry>
+    </collision>
+  </link>
+  <joint name="FL_hip_joint" type="revolute">
+    <origin xyz="0.1485 0.0460668273524311 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="FL_hip" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0472" upper="1.0472" effort="23.7" velocity="30.1" />
+  </joint>
+
+  <link name="FL_thigh">
+    <inertial>
+      <origin xyz="-0.0036707417 0.047208 -0.0328518" rpy="0 -1.1708 0" />
+      <mass value="1.178401" />
+      <inertia ixx="0.00978695" ixy="0.0003438" ixz="-0.000600426" iyy="0.006966" iyz="0.00291633" izz="0.00377505" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -1.1708 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/FL_thigh.STL" /></geometry>
+      <material name=""><color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.018962588 0.075 -0.096210292" rpy="0 -1.5008 0" />
+      <geometry><box size="0.22 0.02 0.05" /></geometry>
+    </collision>
+  </link>
+  <joint name="FL_thigh_joint" type="revolute">
+    <origin xyz="0.05 0.022425 7.2042212e-05" rpy="0 0 0" />
+    <parent link="FL_hip" />
+    <child link="FL_thigh" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5708" upper="3.4907" effort="23.7" velocity="30.1" />
+  </joint>
+
+  <link name="FL_calf">
+    <inertial>
+      <origin xyz="0.016206221 4.5e-05 -0.11815158" rpy="0 1.5492 0" />
+      <mass value="0.081961" />
+      <inertia ixx="0.00161531" ixy="0" ixz="0.000195134" iyy="0.001644" iyz="0" izz="4.26924e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5492 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/FL_calf.STL" /></geometry>
+      <material name=""><color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0.013400854 0 -0.064725707" rpy="3.1415927 0.24239265 3.1415927" />
+      <geometry><cylinder radius="0.013" length="0.13" /></geometry>
+    </collision>
+  </link>
+  <joint name="FL_calf_joint" type="revolute">
+    <origin xyz="-0.0060079134 0.07595 -0.20674554" rpy="0 0 0" />
+    <parent link="FL_thigh" />
+    <child link="FL_calf" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.7227" upper="-0.83776" effort="45.43" velocity="15.70" />
+  </joint>
+
+  <link name="FL_calflower">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" /></inertial>
+    <collision><origin xyz="0.025 0 0.021" rpy="0 1.5707963267948966 0" /><geometry><cylinder radius="0.011" length="0.05" /></geometry></collision>
+  </link>
+  <joint name="FL_calflower_joint" type="fixed">
+    <origin xyz="0.0068063715 0 -0.12988331" rpy="0 1.5492 0" />
+    <parent link="FL_calf" /><child link="FL_calflower" />
+  </joint>
+
+  <link name="FL_calflower1">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" /></inertial>
+    <collision><origin xyz="0.01 0.0 0.01" rpy="0 1.9 0" /><geometry><cylinder radius="0.0155" length="0.024" /></geometry></collision>
+  </link>
+  <joint name="FL_calflower1_joint" type="fixed">
+    <origin xyz="0.05 0 0.003" rpy="0 0 0" />
+    <parent link="FL_calflower" /><child link="FL_calflower1" />
+  </joint>
+
+  <link name="FL_foot">
+    <inertial>
+      <origin xyz="0.011659 -0.000003 -0.006791" rpy="0 0 0" />
+      <mass value="0.015575" />
+      <inertia ixx="0.000004" ixy="0" ixz="0.000001" iyy="0.000006" iyz="0" izz="0.000005" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/FL_foot.STL" /></geometry>
+      <material name=""><color rgba="1 1 1 1" /></material>
+    </visual>
+    <collision><origin xyz="0.008 0 -0.004" rpy="0 0 0" /><geometry><sphere radius="0.022" /></geometry></collision>
+  </link>
+  <joint name="FL_foot_joint" type="fixed" dont_collapse="true">
+    <origin xyz="0.023594 0 0.002231" rpy="0 0 0" />
+    <parent link="FL_calflower1" /><child link="FL_foot" />
+  </joint>
+
+  
+  <link name="FR_hip">
+    <inertial>
+      <origin xyz="0.049604 -0.001759 0.000003" rpy="0 0 0" />
+      <mass value="0.635130" />
+      <inertia ixx="0.000344" ixy="0.000057" ixz="0" iyy="0.002104" iyz="0" izz="0.001925" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/FR_hip.STL" /></geometry>
+      <material name=""><color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0.05 -0.030 0" rpy="0 1.5707963267948966 1.5707963267948966" />
+      <geometry><cylinder radius="0.042" length="0.109" /></geometry>
+    </collision>
+  </link>
+  <joint name="FR_hip_joint" type="revolute">
+    <origin xyz="0.1485 -0.0460668273524312 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="FR_hip" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0472" upper="1.0472" effort="23.7" velocity="30.1" />
+  </joint>
+
+  <link name="FR_thigh">
+    <inertial>
+      <origin xyz="-0.0038042018 -0.048486 -0.032599948" rpy="0 -1.1708 0" />
+      <mass value="1.211220" />
+      <inertia ixx="0.0100505" ixy="-0.000367053" ixz="-0.000607579" iyy="0.006985" iyz="-0.00299444" izz="0.00402749" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -1.1708 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/FR_thigh.STL" /></geometry>
+      <material name=""><color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.018962588 -0.075 -0.096210292" rpy="0 -1.5008 0" />
+      <geometry><box size="0.22 0.02 0.05" /></geometry>
+    </collision>
+  </link>
+  <joint name="FR_thigh_joint" type="revolute">
+    <origin xyz="0.05 -0.021925 7.2042212e-05" rpy="0 0 0" />
+    <parent link="FR_hip" />
+    <child link="FR_thigh" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5708" upper="3.4907" effort="23.7" velocity="30.1" />
+  </joint>
+
+  <link name="FR_calf">
+    <inertial>
+      <origin xyz="0.016275895 -4.5e-05 -0.11896927" rpy="0 1.5492 0" />
+      <mass value="0.081498" />
+      <inertia ixx="0.00161531" ixy="0" ixz="0.000195134" iyy="0.001645" iyz="0" izz="4.26924e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5492 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/FR_calf.STL" /></geometry>
+      <material name=""><color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0.013400854 0 -0.064725707" rpy="3.1415927 0.24239265 3.1415927" />
+      <geometry><cylinder radius="0.013" length="0.13" /></geometry>
+    </collision>
+  </link>
+  <joint name="FR_calf_joint" type="revolute">
+    <origin xyz="-0.0060079134 -0.07645 -0.20674554" rpy="0 0 0" />
+    <parent link="FR_thigh" />
+    <child link="FR_calf" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.7227" upper="-0.83776" effort="45.43" velocity="15.70" />
+  </joint>
+
+  <link name="FR_calflower">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" /></inertial>
+    <collision><origin xyz="0.025 0 0.021" rpy="0 1.5707963267948966 0" /><geometry><cylinder radius="0.011" length="0.05" /></geometry></collision>
+  </link>
+  <joint name="FR_calflower_joint" type="fixed">
+    <origin xyz="0.0068063715 0 -0.12988331" rpy="0 1.5492 0" />
+    <parent link="FR_calf" /><child link="FR_calflower" />
+  </joint>
+
+  <link name="FR_calflower1">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" /></inertial>
+    <collision><origin xyz="0.01 0.0 0.01" rpy="0 1.9 0" /><geometry><cylinder radius="0.0155" length="0.024" /></geometry></collision>
+  </link>
+  <joint name="FR_calflower1_joint" type="fixed">
+    <origin xyz="0.05 0 0.003" rpy="0 0 0" />
+    <parent link="FR_calflower" /><child link="FR_calflower1" />
+  </joint>
+
+  <link name="FR_foot">
+    <inertial>
+      <origin xyz="0.011654 0.000003 -0.006793" rpy="0 0 0" />
+      <mass value="0.015572" />
+      <inertia ixx="0.000004" ixy="0" ixz="0.000001" iyy="0.000006" iyz="0" izz="0.000005" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/FR_foot.STL" /></geometry>
+      <material name=""><color rgba="1 1 1 1" /></material>
+    </visual>
+    <collision><origin xyz="0.008 0 -0.004" rpy="0 0 0" /><geometry><sphere radius="0.022" /></geometry></collision>
+  </link>
+  <joint name="FR_foot_joint" type="fixed" dont_collapse="true">
+    <origin xyz="0.023597 0 0.002236" rpy="0 0 0" />
+    <parent link="FR_calflower1" /><child link="FR_foot" />
+  </joint>
+
+  
+  <link name="RL_hip">
+    <inertial>
+      <origin xyz="-0.049526 0.001759 -0.000065" rpy="0 0 0" />
+      <mass value="0.635130" />
+      <inertia ixx="0.000343" ixy="0.000057" ixz="-0.000002" iyy="0.002099" iyz="0" izz="0.001920" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/RL_hip.STL" /></geometry>
+      <material name=""><color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.05 0.030 0" rpy="0 1.5707963267948966 1.5707963267948966" />
+      <geometry><cylinder radius="0.042" length="0.109" /></geometry>
+    </collision>
+  </link>
+  <joint name="RL_hip_joint" type="revolute">
+    <origin xyz="-0.1485 0.04606682735243 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="RL_hip" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0472" upper="1.0472" effort="23.7" velocity="30.1" />
+  </joint>
+
+  <link name="RL_thigh">
+    <inertial>
+      <origin xyz="-0.0037370582 0.047708 -0.032823762" rpy="0 -1.1708 0" />
+      <mass value="1.178401" />
+      <inertia ixx="0.00984065" ixy="0.000349357" ixz="-0.000602875" iyy="0.006964" iyz="0.00293461" izz="0.00383235" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -1.1708 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/RL_thigh.STL" /></geometry>
+      <material name=""><color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.018962588 0.075 -0.096210292" rpy="0 -1.5008 0" />
+      <geometry><box size="0.22 0.02 0.05" /></geometry>
+    </collision>
+  </link>
+  <joint name="RL_thigh_joint" type="revolute">
+    <origin xyz="-0.05 0.021925 0" rpy="0 0 0" />
+    <parent link="RL_hip" />
+    <child link="RL_thigh" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.5236" upper="4.5379" effort="23.7" velocity="30.1" />
+  </joint>
+
+  <link name="RL_calf">
+    <inertial>
+      <origin xyz="0.016206221 4.5e-05 -0.11815158" rpy="0 1.5492 0" />
+      <mass value="0.081961" />
+      <inertia ixx="0.00161531" ixy="0" ixz="0.000195134" iyy="0.001644" iyz="0" izz="4.26924e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5492 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/RL_calf.STL" /></geometry>
+      <material name=""><color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0.013400854 0 -0.064725707" rpy="3.1415927 0.24239265 3.1415927" />
+      <geometry><cylinder radius="0.013" length="0.13" /></geometry>
+    </collision>
+  </link>
+  <joint name="RL_calf_joint" type="revolute">
+    <origin xyz="-0.0060742688 0.07645 -0.20671749" rpy="0 0 0" />
+    <parent link="RL_thigh" />
+    <child link="RL_calf" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.7227" upper="-0.83776" effort="45.43" velocity="15.70" />
+  </joint>
+
+  <link name="RL_calflower">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" /></inertial>
+    <collision><origin xyz="0.025 0 0.021" rpy="0 1.5707963267948966 0" /><geometry><cylinder radius="0.011" length="0.05" /></geometry></collision>
+  </link>
+  <joint name="RL_calflower_joint" type="fixed">
+    <origin xyz="0.0068063715 0 -0.12988331" rpy="0 1.5492 0" />
+    <parent link="RL_calf" /><child link="RL_calflower" />
+  </joint>
+
+  <link name="RL_calflower1">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" /></inertial>
+    <collision><origin xyz="0.01 0.0 0.01" rpy="0 1.9 0" /><geometry><cylinder radius="0.0155" length="0.024" /></geometry></collision>
+  </link>
+  <joint name="RL_calflower1_joint" type="fixed">
+    <origin xyz="0.05 0 0.003" rpy="0 0 0" />
+    <parent link="RL_calflower" /><child link="RL_calflower1" />
+  </joint>
+
+  <link name="RL_foot">
+    <inertial>
+      <origin xyz="0.011659 -0.000003 -0.006791" rpy="0 0 0" />
+      <mass value="0.015575" />
+      <inertia ixx="0.000004" ixy="0" ixz="0.000001" iyy="0.000006" iyz="0" izz="0.000005" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/RL_foot.STL" /></geometry>
+      <material name=""><color rgba="1 1 1 1" /></material>
+    </visual>
+    <collision><origin xyz="0.008 0 -0.004" rpy="0 0 0" /><geometry><sphere radius="0.022" /></geometry></collision>
+  </link>
+  <joint name="RL_foot_joint" type="fixed" dont_collapse="true">
+    <origin xyz="0.023594 0 0.002231" rpy="0 0 0" />
+    <parent link="RL_calflower1" /><child link="RL_foot" />
+  </joint>
+
+  
+  <link name="RR_hip">
+    <inertial>
+      <origin xyz="-0.049604 -0.001759 -0.000003" rpy="0 0 0" />
+      <mass value="0.635130" />
+      <inertia ixx="0.000344" ixy="-0.000057" ixz="0" iyy="0.002104" iyz="0" izz="0.001925" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/RR_hip.STL" /></geometry>
+      <material name=""><color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.05 -0.030 0" rpy="0 1.5707963267948966 1.5707963267948966" />
+      <geometry><cylinder radius="0.042" length="0.109" /></geometry>
+    </collision>
+  </link>
+  <joint name="RR_hip_joint" type="revolute">
+    <origin xyz="-0.1485 -0.0460668273524309 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="RR_hip" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0472" upper="1.0472" effort="23.7" velocity="30.1" />
+  </joint>
+
+  <link name="RR_thigh">
+    <inertial>
+      <origin xyz="-0.0038042018 -0.048486 -0.032599948" rpy="0 -1.1708 0" />
+      <mass value="1.211220" />
+      <inertia ixx="0.0100505" ixy="-0.000367053" ixz="-0.000607579" iyy="0.006985" iyz="-0.00299444" izz="0.00402749" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -1.1708 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/RR_thigh.STL" /></geometry>
+      <material name=""><color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.018962588 -0.075 -0.096210292" rpy="0 -1.5008 0" />
+      <geometry><box size="0.22 0.02 0.05" /></geometry>
+    </collision>
+  </link>
+  <joint name="RR_thigh_joint" type="revolute">
+    <origin xyz="-0.050000002 -0.021925 7.2041862e-05" rpy="0 0 0" />
+    <parent link="RR_hip" />
+    <child link="RR_thigh" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.5236" upper="4.5379" effort="23.7" velocity="30.1" />
+  </joint>
+
+  <link name="RR_calf">
+    <inertial>
+      <origin xyz="0.016275895 -4.5e-05 -0.11896927" rpy="0 1.5492 0" />
+      <mass value="0.081498" />
+      <inertia ixx="0.00161531" ixy="0" ixz="0.000195134" iyy="0.001645" iyz="0" izz="4.26924e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5492 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/RR_calf.STL" /></geometry>
+      <material name=""><color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0.013400854 0 -0.064725707" rpy="3.1415927 0.24239265 3.1415927" />
+      <geometry><cylinder radius="0.013" length="0.13" /></geometry>
+    </collision>
+  </link>
+  <joint name="RR_calf_joint" type="revolute">
+    <origin xyz="-0.0060078978 -0.07645 -0.20674554" rpy="0 0 0" />
+    <parent link="RR_thigh" />
+    <child link="RR_calf" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.7227" upper="-0.83776" effort="45.43" velocity="15.70" />
+  </joint>
+
+  <link name="RR_calflower">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" /></inertial>
+    <collision><origin xyz="0.025 0 0.021" rpy="0 1.5707963267948966 0" /><geometry><cylinder radius="0.011" length="0.05" /></geometry></collision>
+  </link>
+  <joint name="RR_calflower_joint" type="fixed">
+    <origin xyz="0.0068063715 0 -0.12988331" rpy="0 1.5492 0" />
+    <parent link="RR_calf" /><child link="RR_calflower" />
+  </joint>
+
+  <link name="RR_calflower1">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" /></inertial>
+    <collision><origin xyz="0.01 0.0 0.01" rpy="0 1.9 0" /><geometry><cylinder radius="0.0155" length="0.024" /></geometry></collision>
+  </link>
+  <joint name="RR_calflower1_joint" type="fixed">
+    <origin xyz="0.05 0 0.003" rpy="0 0 0" />
+    <parent link="RR_calflower" /><child link="RR_calflower1" />
+  </joint>
+
+  <link name="RR_foot">
+    <inertial>
+      <origin xyz="0.011654 0.000003 -0.006793" rpy="0 0 0" />
+      <mass value="0.015572" />
+      <inertia ixx="0.000004" ixy="0" ixz="0.000001" iyy="0.000006" iyz="0" izz="0.000005" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="package://orix_dog/meshes/RR_foot.STL" /></geometry>
+      <material name=""><color rgba="1 1 1 1" /></material>
+    </visual>
+    <collision><origin xyz="0.008 0 -0.004" rpy="0 0 0" /><geometry><sphere radius="0.022" /></geometry></collision>
+  </link>
+  <joint name="RR_foot_joint" type="fixed" dont_collapse="true">
+    <origin xyz="0.023597 0 0.002236" rpy="0 0 0" />
+    <parent link="RR_calflower1" /><child link="RR_foot" />
+  </joint>
+
+</robot>
